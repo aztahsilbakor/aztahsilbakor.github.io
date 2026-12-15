@@ -348,3 +348,5 @@ html.js .figure.in .stack .seg { transform: none; }
   .hero-art path, .hero-art circle, .hero .eyebrow, .hero h1, .hero .h1-sub, .hero .lede, .hero-actions, .kpis { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
   html { scroll-behavior: auto; }
 }
+.facts.facts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 24px; }
+@media (max-width: 560px) { .facts.facts-3 { grid-template-columns: 1fr; } }
