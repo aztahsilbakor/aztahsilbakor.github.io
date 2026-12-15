@@ -435,3 +435,31 @@ html.js .figure .bar-group .fill { }
 .fl-ed img { height: 22px; }
 .foot-impl { font-size: 14px; color: #B9CDD6; margin-top: 10px; }
 .partner-ed .pl { display: block; height: 22px; width: auto; margin: 6px 0 10px; }
+
+/* ---------- Общая главная: направления и выводы ---------- */
+.kpis-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.kpis-4 .kpi .cap { padding-right: 22px; }
+@media (max-width: 960px) { .kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .kpis-4 { grid-template-columns: 1fr; } }
+.outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .outs { grid-template-columns: 1fr; } }
+.out-col h3 { margin: 4px 0 14px; font-size: 21px; }
+.out-tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-dark); }
+.acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.act { display: flex; gap: 12px; align-items: flex-start; padding: 10px 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.act b { display: block; color: var(--navy); font-size: 16px; line-height: 1.3; }
+.act span:not(.act-code) { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.act-code { flex: none; font-size: 13px; font-weight: 700; color: var(--teal-dark); background: var(--tint-1); border-radius: 4px; padding: 2px 6px; margin-top: 1px; }
+.act-hl { border-color: var(--teal); background: var(--tint-3); }
+.act-link { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 700; }
+.find { display: flex; flex-direction: column; gap: 16px; }
+.find-head { display: flex; gap: 14px; align-items: flex-start; }
+.find-head .card-ic { margin: 0; flex: none; }
+.find-head h3 { margin: 0 0 4px; font-size: 21px; }
+.find-head .small { margin: 0; }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mini { background: var(--tint-2); border-radius: 6px; padding: 12px 14px; }
+.mini .num { display: block; font-size: 30px; font-weight: 700; color: var(--teal-dark); line-height: 1.05; }
+.mini .cap { display: block; font-size: 14px; line-height: 1.35; margin-top: 4px; }
+.find .btn { align-self: flex-start; }
+.callout > div p { margin-bottom: 6px; }
