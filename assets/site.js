@@ -1,6 +1,6 @@
 // Настройки сайта: впишите сюда ссылку на анкету и контакт, когда они будут известны.
 var SITE = {
-  surveyUrl: '',   // например: 'https://example.tj/tracer'
+  surveyUrl: 'https://emistahsilot.tj/survey',
   contact: ''      // например: 'tracer@example.tj'
 };
 
