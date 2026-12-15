@@ -39,6 +39,7 @@ img, svg { max-width: 100%; }
   border-bottom: 1px solid var(--line);
 }
 .topbar .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { order: 1; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 700; font-size: 20px; white-space: nowrap; }
 .brand-mark { width: 30px; height: 30px; flex: none; }
 .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: nowrap; }
@@ -46,7 +47,7 @@ img, svg { max-width: 100%; }
 .nav a:hover { background: var(--tint-2); color: var(--navy); }
 .nav .nav-cta { background: var(--teal); color: #fff; }
 .nav .nav-cta:hover { background: var(--teal-dark); color: #fff; }
-.nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--navy); cursor: pointer; }
+.nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 16px; color: var(--navy); cursor: pointer; }
 
 @media (max-width: 1240px) {
   .nav-toggle { display: block; }
@@ -233,3 +234,22 @@ footer li { margin-bottom: 6px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1020px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+
+/* Переключатель языка */
+.lang { display: flex; flex: none; order: 3; margin-left: 16px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.lang a { display: block; padding: 6px 10px; font-size: 14px; font-weight: 700; letter-spacing: .03em; text-decoration: none; color: var(--muted); border-left: 1px solid var(--line); }
+.lang a:first-child { border-left: none; }
+.lang a:hover { background: var(--tint-2); color: var(--navy); }
+.lang a[aria-current="true"] { background: var(--navy); color: #fff; }
+.nav { order: 2; margin-left: auto; }
+.nav-toggle { order: 4; line-height: 0; padding: 8px; }
+@media (max-width: 1240px) {
+  .lang { margin-left: auto; }
+  .nav-toggle { margin-left: 8px; }
+}
+@media (max-width: 420px) {
+  .topbar .wrap { gap: 10px; padding: 0 16px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .lang a { padding: 6px 7px; font-size: 13px; }
+}

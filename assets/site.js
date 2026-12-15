@@ -1,9 +1,3 @@
-// Настройки сайта: впишите сюда ссылку на анкету и контакт, когда они будут известны.
-var SITE = {
-  surveyUrl: 'https://emistahsilot.tj/survey',
-  contact: ''      // например: 'tracer@example.tj'
-};
-
 (function () {
   // Меню на телефоне
   var btn = document.querySelector('.nav-toggle');
@@ -17,27 +11,11 @@ var SITE = {
       if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
     });
   }
-
-  // Ссылка на анкету
-  var link = document.getElementById('survey-link');
-  var note = document.getElementById('survey-note');
-  if (link && SITE.surveyUrl) {
-    link.href = SITE.surveyUrl;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.removeAttribute('aria-disabled');
-    if (note) note.textContent = 'Анкета откроется в новой вкладке.';
-  } else if (link) {
-    link.addEventListener('click', function (e) { e.preventDefault(); });
-  }
-
-  // Контакт
-  var c = document.getElementById('contact');
-  if (c && SITE.contact) {
-    c.innerHTML = '';
-    var a = document.createElement('a');
-    a.href = 'mailto:' + SITE.contact;
-    a.textContent = SITE.contact;
-    c.appendChild(a);
+  // При смене языка остаёмся в том же разделе
+  var links = document.querySelectorAll('.lang a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (location.hash) { e.preventDefault(); location.href = this.getAttribute('href') + location.hash; }
+    });
   }
 })();
