@@ -485,3 +485,19 @@ html.js .figure .bar-group .fill { }
 .fb-status.err { color: var(--crimson); }
 .fb-form .small .ic { color: var(--teal); }
 .fb-form textarea.invalid { border-color: var(--crimson); }
+
+/* Меню с пунктом «Тамос»: компактнее, чтобы помещалось в ширину страницы */
+.topbar .wrap { gap: 14px; }
+.nav { gap: 2px; }
+.nav a { font-size: 15px; padding: 8px 8px; }
+.lang-dd { margin-left: 10px; }
+.lang-dd summary { padding: 7px 10px; gap: 6px; }
+.brand { font-size: 19px; }
+@media (max-width: 1320px) {
+  .nav-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 8px 24px 16px; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav a { font-size: 16px; padding: 10px 10px; }
+  .lang-dd { margin-left: auto; }
+  .nav-toggle { margin-left: 8px; }
+}
