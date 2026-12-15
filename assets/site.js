@@ -131,3 +131,31 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
 })();
+
+// Форма обратной связи: отправка через Web3Forms (адрес почты на сайте не показывается)
+(function () {
+  var f = document.getElementById('fb-form');
+  if (!f) return;
+  var st = f.querySelector('.fb-status'), btn = f.querySelector('button[type=submit]');
+  var key = f.dataset.key;
+  if (!key) { btn.disabled = true; st.textContent = f.dataset.off; return; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = f.querySelector('textarea[name=message]');
+    if (!msg.value.trim()) { msg.classList.add('invalid'); msg.focus(); return; }
+    msg.classList.remove('invalid');
+    if (f.querySelector('.hp').checked) return;
+    var data = {};
+    new FormData(f).forEach(function (v, k) { if (k !== 'botcheck') data[k] = v; });
+    data.access_key = key;
+    data.page = location.href;
+    btn.disabled = true; st.className = 'fb-status'; st.textContent = f.dataset.sending;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) { st.className = 'fb-status ok'; st.textContent = f.dataset.ok; f.reset(); }
+      else { st.className = 'fb-status err'; st.textContent = f.dataset.err; }
+    }).catch(function () { st.className = 'fb-status err'; st.textContent = f.dataset.err; })
+      .then(function () { btn.disabled = false; });
+  });
+})();

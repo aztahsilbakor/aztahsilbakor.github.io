@@ -463,3 +463,25 @@ html.js .figure .bar-group .fill { }
 .mini .cap { display: block; font-size: 14px; line-height: 1.35; margin-top: 4px; }
 .find .btn { align-self: flex-start; }
 .callout > div p { margin-bottom: 6px; }
+
+/* ---------- Форма обратной связи ---------- */
+.fb-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .fb-grid { grid-template-columns: 1fr; } }
+.fb-form { display: grid; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .fb-row { grid-template-columns: 1fr; } }
+.fb-form label { display: grid; gap: 6px; font-weight: 700; color: var(--navy); font-size: 16px; }
+.fb-form .opt { font-weight: 400; color: var(--muted); font-size: 14px; }
+.fb-form input[type=text], .fb-form input[type=email], .fb-form textarea, .fb-form select { font: inherit; font-weight: 400; font-size: 16px; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: #fff; width: 100%; }
+.fb-form textarea { resize: vertical; min-height: 140px; }
+.fb-form input:focus, .fb-form textarea:focus, .fb-form select:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.fb-form .select-wrap select { min-width: 0; }
+.fb-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fb-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.fb-actions .btn { border: none; }
+.fb-actions .btn[disabled] { opacity: .6; cursor: default; }
+.fb-status { margin: 0; font-weight: 700; }
+.fb-status.ok { color: #1E7A4C; }
+.fb-status.err { color: var(--crimson); }
+.fb-form .small .ic { color: var(--teal); }
+.fb-form textarea.invalid { border-color: var(--crimson); }
