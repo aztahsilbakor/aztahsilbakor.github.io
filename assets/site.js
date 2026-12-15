@@ -113,3 +113,21 @@
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+// Подсветка текущего раздела в подменю страницы ТГТК
+(function () {
+  var links = document.querySelectorAll('.subnav a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[e.target.id];
+        if (a) { a.classList.add('active'); var c = a.parentNode; c.scrollLeft = a.offsetLeft - c.clientWidth / 2 + a.offsetWidth / 2; }
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+})();
