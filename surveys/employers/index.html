@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4f5a">
+<title>Опрос работодателей</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceef0,#141517);--card:light-dark(#fff,#1f2124);--ink:light-dark(#121316,#eef0f2);--soft:light-dark(#5f646b,#9aa0a8);--line:light-dark(#d5d8dc,#33363b);--acc:#078FA4;--ok:#1f9d55;--bad:#d93025}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:120px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{position:sticky;top:0;z-index:5;background:#0b4f5a;color:#eef0f2;padding:10px 16px}
+.hw{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hw h1{font-size:17px;margin:0;flex:1;line-height:1.2}
+@media(max-width:520px){.hw h1{flex-basis:100%}.hw small{display:inline;margin-left:6px}.pill{margin-right:auto}}
+.hw small{display:block;font-weight:400;color:#bfe3e8;font-size:13px}
+.pill{font-size:13px;padding:5px 10px;border-radius:99px;background:#ffffff1f;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.pill.on::before{background:var(--ok)}
+.hb{height:40px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#0b4f5a;font-weight:600}
+.hb.ghost{background:#ffffff1f;color:#fff}
+main{max-width:720px;margin:0 auto;padding:16px 14px 120px;display:grid;gap:14px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px}
+.sec h2{font-size:15px;margin:12px 0 4px;color:var(--acc)}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.sec h2+.q{border-top:0}
+.q>label,.q>.lb{display:block;font-weight:600;margin-bottom:8px}
+.q .req{color:var(--acc)}
+.hint{font-size:14px;color:var(--soft);margin:-4px 0 8px}
+.q input[type=text],.q input[type=number],.q textarea,.set input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:0 12px;font-size:16px}
+.q textarea{height:90px;padding:10px 12px;resize:vertical}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.opt:has(input:checked){border-color:var(--acc);background:light-dark(#e6f6f8,#0f2d33)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale label{display:grid;place-items:center;gap:2px;min-height:56px;border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;color:var(--soft)}
+.scale label b{font-size:18px;color:var(--ink)}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){border-color:var(--acc);background:var(--acc);color:#fff}
+.scale label:has(input:checked) b{color:#fff}
+.scale label:has(input:focus-visible){outline:3px solid var(--acc)}
+.note{color:var(--soft);font-size:15px}
+.err{color:var(--bad);font-size:14px;margin-top:6px;display:none}
+.q.bad .err{display:block}
+.q.bad input,.q.bad .opt{border-color:var(--bad)}
+.q[hidden],.sec[hidden]{display:none}
+.save{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:light-dark(#eceef0ee,#141517ee);border-top:1px solid var(--line)}
+.save button{display:block;width:100%;max-width:720px;margin:0 auto;height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#16171a;color:#fff;padding:12px 16px;border-radius:12px;max-width:90vw;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.set{padding:18px;display:grid;gap:12px}
+.set h2{margin:0;font-size:18px}
+.set p{margin:0;font-size:14px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent}
+.row button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:8px}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <h1 id="title">Опрос работодателей<small id="sub"></small></h1>
+  <span class="pill" id="net">Нет сети</span>
+  <button class="hb" id="syncBtn" type="button">Отправить (0)</button>
+  <button class="hb ghost" id="setBtn" type="button" aria-label="Настройки">⚙</button>
+</div></header>
+
+<main id="form"></main>
+<div class="save"><button id="saveBtn" type="button">Сохранить анкету</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg"><div class="set">
+  <h2>Настройки</h2>
+  <div class="stats"><div><b id="stAll">0</b><span>всего в телефоне</span></div><div><b id="stPend">0</b><span>не отправлено</span></div><div><b id="stSent">0</b><span>отправлено</span></div></div>
+  <label for="url"><b>Адрес Google Apps Script</b></label>
+  <input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <p>Вставьте адрес веб-приложения из Apps Script (заканчивается на /exec). Он сохранится в этом телефоне.</p>
+  <div class="row"><button class="pri" id="saveUrl" type="button">Сохранить адрес</button><button id="testUrl" type="button">Проверить связь</button></div>
+  <p id="testRes"></p>
+  <div class="row"><button id="resend" type="button">Отправить всё заново</button><button id="expJson" type="button">Скачать JSON</button><button id="expCsv" type="button">Скачать CSV</button></div>
+  <p>«Отправить всё заново» безопасно: таблица не записывает одну анкету дважды.</p>
+  <div class="row"><button id="closeDlg" type="button">Закрыть</button></div>
+</div></dialog>
+
+<script src="config.js"></script>
+<script src="survey.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
